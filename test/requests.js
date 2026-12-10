@@ -6,6 +6,48 @@ const getRequests = require('./get.json')
 const newQueryList = JSON.parse(JSON.stringify(queryList))
 
 describe('Requests', function () {
+  describe('all (all properties)', function () {
+    Object.entries(queryList).forEach(([query, def]) => {
+      if (def.bboxquery === false) {
+        return
+      }
+
+      it(query, function (done) {
+        geowiki.clearCache()
+        geowiki.BBoxQuery(
+          query,
+          null,
+          {
+            out: 'json',
+            properties: 63,
+            each: (ob) => {
+              console.log('each', ob.id)
+            }
+
+          },
+          (err, result) => {
+            if (err) { return done(err) }
+
+            newQueryList[query].allquery = {
+              expectedElements: result.elements.length
+            }
+            updateFile()
+
+            if (def.allquery) {
+              if ('expectedElements' in def.allquery) {
+                assert.equal(result.elements.length, def.allquery.expectedElements)
+              }
+            } else {
+              console.log(JSON.stringify(result, null, '  '))
+            }
+
+            done()
+          }
+        )
+      })
+    })
+  })
+
   describe('BBoxQuery', function () {
     Object.entries(queryList).forEach(([query, def]) => {
       if (def.bboxquery === false) {
