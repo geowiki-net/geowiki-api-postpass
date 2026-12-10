@@ -188,7 +188,7 @@ class DBTypePostpass {
 
       if (recursingInputSets.length) {
         recursingInputSets.forEach((set, i) => {
-          const revOptions = {...options, tableAlias: 't' + i}
+          const revOptions = {...options, tableAlias: options.tableAlias + (options.tableAlias.match(/\d$/) ? '_' : '') + i}
           if (['w', 'r'].includes(set[1].recurse)) {
             revOptions.properties |= GeowikiAPI.MEMBERS
 
@@ -205,7 +205,7 @@ class DBTypePostpass {
                 osm_type: "'N' osm_type",
               }
               if (options.properties & (GeowikiAPI.GEOM|GeowikiAPI.CENTER|GeowikiAPI.BBOX)) {
-                r.select.geom = `(ST_DumpPoints(${tableAlias}.geom)).geom geom`
+                r.select.geom = `(ST_DumpPoints(${revOptions.tableAlias}.geom)).geom geom`
               }
               break
             case 'r':
@@ -299,7 +299,7 @@ class DBTypePostpass {
           } else if (set[1].set.type !== 'nwr') {
             const setOptions = {...options}
             if (stmt.type !== 'nwr') {
-              setOptions.tableAlias = 't' + i
+              setOptions.tableAlias = options.tableAlias + 't' + i
             }
 
             // re-compile again with different table name
