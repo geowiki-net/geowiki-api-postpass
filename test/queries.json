@@ -74,6 +74,15 @@
       "expectedElements": 23
     }
   },
+  "nwr[natural]": {
+    "all": "SELECT t.osm_id, t.osm_type, t.tags, tw.nodes, tr.members, t.geom, NULL AS \"bboxes\" FROM postpass_pointlinepolygon t LEFT JOIN planet_osm_ways tw ON t.osm_type='W' AND t.osm_id=tw.id LEFT JOIN planet_osm_rels tr ON t.osm_type='R' AND t.osm_id=tr.id WHERE t.tags?'natural'",
+    "allquery": {
+      "expectedElements": 693
+    },
+    "bboxquery": {
+      "expectedElements": 373
+    }
+  },
   "way(id:4583259,38279772)": {
     "bboxquery": {
       "expectedElements": 2
