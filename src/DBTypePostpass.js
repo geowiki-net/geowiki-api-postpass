@@ -261,14 +261,14 @@ class DBTypePostpass {
               recurseTables += ` LEFT JOIN LATERAL jsonb_to_recordset(${tableAlias}r.members) AS m${i}(ref BIGINT, role TEXT, type TEXT) ON TRUE`
             }
 
-            recurseTables += ' JOIN (' + rtable + ') r' + i + ' ON '
+            recurseTables += ' JOIN (' + rtable + ') ' + options.tableAlias + 'r' + i + ' ON '
 
             const on = []
             if (stmt.type !== 'relation' && !set[1].role) {
-              on.push('r' + i + '.osm_id=n' + i + '.ref AND r' + i + ".osm_type='N'")
+              on.push(options.tableAlias + 'r' + i + '.osm_id=n' + i + '.ref AND ' + options.tableAlias + 'r' + i + ".osm_type='N'")
             }
             if (stmt.type !== 'way') {
-              on.push('r' + i + '.osm_id=m' + i + '.ref AND r' + i + '.osm_type=m' + i + '.type' + ('role' in set[1] ? ' AND m' + i + '.role=' + quote(set[1].role) : ''))
+              on.push(options.tableAlias + 'r' + i + '.osm_id=m' + i + '.ref AND ' + options.tableAlias + 'r' + i + '.osm_type=m' + i + '.type' + ('role' in set[1] ? ' AND m' + i + '.role=' + quote(set[1].role) : ''))
             }
 
             if (on.length > 1) {
