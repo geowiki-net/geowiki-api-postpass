@@ -6,6 +6,8 @@ const DBTypePostpass = require('../src/DBTypePostpass')
 const config = require('./config.json')
 const queryList = require('./queries.json')
 
+const newQueryList = JSON.parse(JSON.stringify(queryList))
+
 describe('Test running queries directly', function () {
   const postpass = new DBTypePostpass(config.url)
 
@@ -17,14 +19,23 @@ describe('Test running queries directly', function () {
           properties: defines.TAGS
         })
 
-        console.log('QUERY:', result[0])
         postpass.execute({subRequests:[{parts:[{query: result[0]}]}]}, (err, result) => {
           if (err) {
             assert.fail(err)
             return done(err)
           }
 
-          console.log(result)
+          newQueryList[query].directquery = {
+            expectedElements: result.elements.length
+          }
+          updateFile()
+
+          if (def.directquery) {
+            if ('expectedElements' in def.directquery) {
+              assert.equal(result.elements.length, def.directquery.expectedElements)
+            }
+          }
+
           done()
         })
       })
@@ -32,4 +43,12 @@ describe('Test running queries directly', function () {
   })
 })
 
+function updateFile () {
+  const fs = require('fs')
+
+  if (config.updateExpectData) {
+    const content = JSON.stringify(newQueryList, null, '  ') + '\n'
+    fs.writeFileSync('test/queries.json', content)
+  }
+}
 
