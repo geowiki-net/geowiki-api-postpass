@@ -48,7 +48,7 @@ class DBTypePostpass {
       })
 
       Object.entries(donePerType).forEach(([type, ids]) => {
-        result.where.push('NOT (osm_type=' + quote(typeOSMToPost[type]) + ' AND osm_id=ANY(ARRAY[' + ids.join(',') + ']))')
+        result.where.push('NOT (t.osm_type=' + quote(typeOSMToPost[type]) + ' AND t.osm_id=ANY(ARRAY[' + ids.join(',') + ']))')
       })
     }
 
