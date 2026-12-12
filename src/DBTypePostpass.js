@@ -187,6 +187,8 @@ class DBTypePostpass {
         .filter(s => !s[1].recurse)
 
       if (recursingInputSets.length) {
+        let lastTable = options.tableAlias
+
         recursingInputSets.forEach((set, i) => {
           const revOptions = {...options, tableAlias: options.tableAlias + (options.tableAlias.match(/\d$/) ? '_' : '') + i}
           if (['w', 'r'].includes(set[1].recurse)) {
@@ -235,9 +237,10 @@ class DBTypePostpass {
           }
 
           if (set[1].recurse === 'w') {
+            distinct = true
             r.distinct = true
             const rtable = compileSelect(r, { fields: Object.keys(r.select) })
-            recurseTables += (i === 0 ? ' RIGHT ' : '') + ' JOIN (' + rtable + ') r' + i + ' ON ' + tableAlias + '.osm_id=r' + i + '.osm_id AND ' + tableAlias + '.osm_type=r' + i + '.osm_type'
+            recurseTables += (i === 0 ? ' RIGHT ' : '') + ' JOIN (' + rtable + ') r' + i + ' ON ' + lastTable + '.osm_id=r' + i + '.osm_id AND ' + lastTable + '.osm_type=r' + i + '.osm_type'
 
             select.osm_id = `r${i}.osm_id`
             select.osm_type = `r${i}.osm_type`
@@ -248,7 +251,7 @@ class DBTypePostpass {
           else if (set[1].recurse === 'r') {
             r.distinct = true
             let rtable = compileSelect(r, { fields: Object.keys(r.select) })
-            recurseTables += ' JOIN (' + rtable + ') r' + i + ' ON ' + tableAlias + '.osm_id=r' + i + '.ref AND ' + tableAlias + '.osm_type=r' + i + '.type'
+            recurseTables += ' JOIN (' + rtable + ') r' + i + ' ON ' + lastTable + '.osm_id=r' + i + '.ref AND ' + lastTable + '.osm_type=r' + i + '.type'
           }
           else if (set[1].recurse === 'bn') {
             distinct = true
@@ -285,6 +288,8 @@ class DBTypePostpass {
 
             recurseTables += ' JOIN (' + rtable + ') r' + i + ' ON ' + 'r' + i + '.osm_id=m' + i + '.ref AND r' + i + '.osm_type=m' + i + '.type' + ('role' in set[1] ? ' AND m' + i + '.role=' + quote(set[1].role) : '')
           }
+
+          lastTable = 'r' + i
         })
       }
 
