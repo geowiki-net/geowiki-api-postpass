@@ -474,7 +474,7 @@
     "bboxquery": {
       "expectedElements": 12
     },
-    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.osm_id=ANY('{4583259,86282062}')) r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
+    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT  JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.osm_id=ANY('{4583259,86282062}')) r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
     "allquery": {
       "expectedElements": 12
     },
@@ -567,7 +567,7 @@
     }
   },
   "way(228707696);node(w);": {
-    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.osm_id=ANY('{228707696}')) r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
+    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT  JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.osm_id=ANY('{228707696}')) r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
     "allquery": {
       "expectedElements": 3
     },
@@ -579,7 +579,7 @@
     }
   },
   "relation(910885);way(r)(228707696);node(w);": {
-    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id JOIN (SELECT DISTINCT t0_0.osm_id, t0_0.osm_type, t0_0m.ref, t0_0m.type, t0_0m.role FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_pointlinepolygon WHERE osm_type='R') t0_0 LEFT JOIN planet_osm_ways t0_0w ON t0_0.osm_type='W' AND t0_0.osm_id=t0_0w.id LEFT JOIN planet_osm_rels t0_0r ON t0_0.osm_type='R' AND t0_0.osm_id=t0_0r.id LEFT JOIN LATERAL jsonb_to_recordset(t0_0r.members) AS t0_0m(ref BIGINT, role TEXT, type TEXT) ON TRUE WHERE t0_0.osm_id=ANY('{910885}')) r0 ON t0.osm_id=r0.ref AND t0.osm_type=r0.type WHERE t0.osm_id=ANY('{228707696}')) r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
+    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT  JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id JOIN (SELECT DISTINCT t0_0.osm_id, t0_0.osm_type, t0_0m.ref, t0_0m.type, t0_0m.role FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_pointlinepolygon WHERE osm_type='R') t0_0 LEFT JOIN planet_osm_ways t0_0w ON t0_0.osm_type='W' AND t0_0.osm_id=t0_0w.id LEFT JOIN planet_osm_rels t0_0r ON t0_0.osm_type='R' AND t0_0.osm_id=t0_0r.id LEFT JOIN LATERAL jsonb_to_recordset(t0_0r.members) AS t0_0m(ref BIGINT, role TEXT, type TEXT) ON TRUE WHERE t0_0.osm_id=ANY('{910885}')) r0 ON t0.osm_id=r0.ref AND t0.osm_type=r0.type WHERE t0.osm_id=ANY('{228707696}')) r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
     "allquery": {
       "expectedElements": 3
     },
@@ -615,7 +615,7 @@
     }
   },
   "relation(6412377);way(r);node(w);": {
-    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id JOIN (SELECT DISTINCT t0_0.osm_id, t0_0.osm_type, t0_0m.ref, t0_0m.type, t0_0m.role FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_pointlinepolygon WHERE osm_type='R') t0_0 LEFT JOIN planet_osm_ways t0_0w ON t0_0.osm_type='W' AND t0_0.osm_id=t0_0w.id LEFT JOIN planet_osm_rels t0_0r ON t0_0.osm_type='R' AND t0_0.osm_id=t0_0r.id LEFT JOIN LATERAL jsonb_to_recordset(t0_0r.members) AS t0_0m(ref BIGINT, role TEXT, type TEXT) ON TRUE WHERE t0_0.osm_id=ANY('{6412377}')) r0 ON t0.osm_id=r0.ref AND t0.osm_type=r0.type) r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
+    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT  JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id JOIN (SELECT DISTINCT t0_0.osm_id, t0_0.osm_type, t0_0m.ref, t0_0m.type, t0_0m.role FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_pointlinepolygon WHERE osm_type='R') t0_0 LEFT JOIN planet_osm_ways t0_0w ON t0_0.osm_type='W' AND t0_0.osm_id=t0_0w.id LEFT JOIN planet_osm_rels t0_0r ON t0_0.osm_type='R' AND t0_0.osm_id=t0_0r.id LEFT JOIN LATERAL jsonb_to_recordset(t0_0r.members) AS t0_0m(ref BIGINT, role TEXT, type TEXT) ON TRUE WHERE t0_0.osm_id=ANY('{6412377}')) r0 ON t0.osm_id=r0.ref AND t0.osm_type=r0.type) r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
     "bboxquery": {
       "expectedElements": 0
     },
@@ -628,7 +628,7 @@
   },
   "way(id:4583259,86282062)->.a;node(w.a);way.a(bn);": {
     "bboxquery": false,
-    "all": "SELECT DISTINCT t.osm_id, t.osm_type, t.tags, tw.nodes, tr.members, t.geom, NULL AS \"bboxes\" FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t LEFT JOIN planet_osm_ways tw ON t.osm_type='W' AND t.osm_id=tw.id LEFT JOIN planet_osm_rels tr ON t.osm_type='R' AND t.osm_id=tr.id LEFT JOIN LATERAL UNNEST(tw.nodes) AS n0(ref) ON TRUE JOIN (SELECT t0.osm_id, 'N' osm_type FROM postpass_point t0 RIGHT JOIN (SELECT DISTINCT UNNEST(t0_0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0_0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0_0 LEFT JOIN planet_osm_ways t0_0w ON t0_0.osm_type='W' AND t0_0.osm_id=t0_0w.id LEFT JOIN planet_osm_rels t0_0r ON t0_0.osm_type='R' AND t0_0.osm_id=t0_0r.id WHERE t0_0.osm_id=ANY('{4583259,86282062}')) r0 ON t0.osm_id=r0.osm_id AND t0.osm_type=r0.osm_type) tr0 ON tr0.osm_id=n0.ref AND tr0.osm_type='N' JOIN (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') tt0 LEFT JOIN planet_osm_ways tt0w ON tt0.osm_type='W' AND tt0.osm_id=tt0w.id LEFT JOIN planet_osm_rels tt0r ON tt0.osm_type='R' AND tt0.osm_id=tt0r.id ON t.osm_id=t.osm_id AND t.osm_type=t.osm_type WHERE t.osm_id=ANY('{4583259,86282062}')",
+    "all": "SELECT DISTINCT t.osm_id, t.osm_type, t.tags, tw.nodes, tr.members, t.geom, NULL AS \"bboxes\" FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t LEFT JOIN planet_osm_ways tw ON t.osm_type='W' AND t.osm_id=tw.id LEFT JOIN planet_osm_rels tr ON t.osm_type='R' AND t.osm_id=tr.id LEFT JOIN LATERAL UNNEST(tw.nodes) AS n0(ref) ON TRUE JOIN (SELECT t0.osm_id, 'N' osm_type FROM postpass_point t0 RIGHT  JOIN (SELECT DISTINCT UNNEST(t0_0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0_0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0_0 LEFT JOIN planet_osm_ways t0_0w ON t0_0.osm_type='W' AND t0_0.osm_id=t0_0w.id LEFT JOIN planet_osm_rels t0_0r ON t0_0.osm_type='R' AND t0_0.osm_id=t0_0r.id WHERE t0_0.osm_id=ANY('{4583259,86282062}')) r0 ON t0.osm_id=r0.osm_id AND t0.osm_type=r0.osm_type) tr0 ON tr0.osm_id=n0.ref AND tr0.osm_type='N' JOIN (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') tt0 LEFT JOIN planet_osm_ways tt0w ON tt0.osm_type='W' AND tt0.osm_id=tt0w.id LEFT JOIN planet_osm_rels tt0r ON tt0.osm_type='R' AND tt0.osm_id=tt0r.id ON t.osm_id=t.osm_id AND t.osm_type=t.osm_type WHERE t.osm_id=ANY('{4583259,86282062}')",
     "directquery": {
       "expectedElements": 2
     }
@@ -637,13 +637,37 @@
     "bboxquery": {
       "expectedElements": 10
     },
-    "tags-members": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", NULL AS \"geom\", NULL AS \"bboxes\" FROM postpass_point t RIGHT JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.tags->>'highway'='primary') r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type WHERE t.tags->>'highway'='crossing'",
-    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.tags->>'highway'='primary') r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type WHERE t.tags->>'highway'='crossing'",
+    "tags-members": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", NULL AS \"geom\", NULL AS \"bboxes\" FROM postpass_point t RIGHT  JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.tags->>'highway'='primary') r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type WHERE t.tags->>'highway'='crossing'",
+    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT  JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.tags->>'highway'='primary') r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type WHERE t.tags->>'highway'='crossing'",
     "allquery": {
       "expectedElements": 18
     },
     "directquery": {
       "expectedElements": 18
+    }
+  },
+  "way[highway]->.h;node(w.h);": {
+    "all": "SELECT r0.osm_id, r0.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r0.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT  JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.tags?'highway') r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type",
+    "allquery": {
+      "expectedElements": 513
+    },
+    "directquery": {
+      "expectedElements": 1633
+    },
+    "bboxquery": {
+      "expectedElements": 250
+    }
+  },
+  "way[highway]->.h;way[railway]->.r;node(w.h)(w.r);": {
+    "all": "SELECT r1.osm_id, r1.osm_type, t.tags, '{}'::bigint[] AS \"nodes\", '{}'::jsonb AS \"members\", r1.geom, NULL AS \"bboxes\" FROM postpass_point t RIGHT  JOIN (SELECT DISTINCT UNNEST(t0w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t0.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t0 LEFT JOIN planet_osm_ways t0w ON t0.osm_type='W' AND t0.osm_id=t0w.id LEFT JOIN planet_osm_rels t0r ON t0.osm_type='R' AND t0.osm_id=t0r.id WHERE t0.tags?'highway') r0 ON t.osm_id=r0.osm_id AND t.osm_type=r0.osm_type JOIN (SELECT DISTINCT UNNEST(t1w.nodes) osm_id, 'N' osm_type, (ST_DumpPoints(t1.geom)).geom geom FROM (SELECT osm_id, osm_type, tags, geom FROM postpass_line WHERE osm_type='W' UNION ALL SELECT osm_id, osm_type, tags, geom FROM postpass_polygon WHERE osm_type='W') t1 LEFT JOIN planet_osm_ways t1w ON t1.osm_type='W' AND t1.osm_id=t1w.id LEFT JOIN planet_osm_rels t1r ON t1.osm_type='R' AND t1.osm_id=t1r.id WHERE t1.tags?'railway') r1 ON t.osm_id=r1.osm_id AND t.osm_type=r1.osm_type",
+    "allquery": {
+      "expectedElements": 15
+    },
+    "directquery": {
+      "expectedElements": 14
+    },
+    "bboxquery": {
+      "expectedElements": 3
     }
   }
 }
