@@ -207,7 +207,8 @@ class DBTypePostpass {
                 osm_type: "'N' osm_type",
               }
               if (options.properties & (GeowikiAPI.GEOM|GeowikiAPI.CENTER|GeowikiAPI.BBOX)) {
-                r.select.geom = `(ST_DumpPoints(${revOptions.tableAlias}.geom)).geom geom`
+                //r.select.geom = `(ST_DumpPoints(${revOptions.tableAlias}.geom)).geom geom` // does not work for polygons, as the order of nodes is changed.
+                r.select.geom = 'NULL::geometry AS geom'
               }
               break
             case 'r':
@@ -245,7 +246,7 @@ class DBTypePostpass {
             select.osm_id = `r${i}.osm_id`
             select.osm_type = `r${i}.osm_type`
             if (options.properties & GeowikiAPI.GEOM) {
-              select.geom = `r${i}.geom`
+              //select.geom = `r${i}.geom` // see above at r.select.geom
             }
           }
           else if (set[1].recurse === 'r') {
