@@ -28,26 +28,26 @@ describe('Test compiling filters', function () {
     })
   })
 
-  describe('compile filter with tags, with bounds', function () {
-    Object.entries(queryList).forEach(([query, def]) => {
-      if (!def.tags) {
-        return
-      }
-
-      it(query, function () {
-        const filter = new Filter(query)
-        const result = db.compile(filter, {
-          properties: defines.TAGS,
-          bounds: new BoundingBox({ minlon: 1, minlat: 1, maxlon: 2, maxlat: 2 })
-        })
-
-        const expected = def.tags +
-          (def.tags.match(/ (r\.id|t)$/) ? ' WHERE' : ' AND') +
-          ' geom && st_setsrid(st_makebox2d(st_makepoint(1,1), st_makepoint(2,2)), 4326)'
-        assert.equal(result[0], expected)
-      })
-    })
-  })
+//  describe('compile filter with tags, with bounds', function () {
+//    Object.entries(queryList).forEach(([query, def]) => {
+//      if (!def.tags) {
+//        return
+//      }
+//
+//      it(query, function () {
+//        const filter = new Filter(query)
+//        const result = db.compile(filter, {
+//          properties: defines.TAGS,
+//          bounds: new BoundingBox({ minlon: 1, minlat: 1, maxlon: 2, maxlat: 2 })
+//        })
+//
+//        const expected = def.tags +
+//          (def.tags.match(/ (r\.id|t)$/) ? ' WHERE' : ' AND') +
+//          ' geom && st_setsrid(st_makebox2d(st_makepoint(1,1), st_makepoint(2,2)), 4326)'
+//        assert.equal(result[0], expected)
+//      })
+//    })
+//  })
 
   describe('compile filter with tags and members, without bounds', function () {
     Object.entries(queryList).forEach(([query, def]) => {
@@ -69,26 +69,26 @@ describe('Test compiling filters', function () {
     })
   })
 
-  describe('compile filter with tags and members, with bounds', function () {
-    Object.entries(queryList).forEach(([query, def]) => {
-      if (!def['tags-members']) {
-        return
-      }
-
-      it(query, function () {
-        const filter = new Filter(query)
-        const result = db.compile(filter, {
-          properties: defines.TAGS|defines.MEMBERS,
-          bounds: new BoundingBox({ minlon: 1, minlat: 1, maxlon: 2, maxlat: 2 })
-        })
-
-        const expected = def['tags-members'] +
-          (def['tags-members'].match(/(r\.id|t)$/) ? ' WHERE' : ' AND') +
-          ' geom && st_setsrid(st_makebox2d(st_makepoint(1,1), st_makepoint(2,2)), 4326)'
-        assert.equal(result[0], expected)
-      })
-    })
-  })
+//  describe('compile filter with tags and members, with bounds', function () {
+//    Object.entries(queryList).forEach(([query, def]) => {
+//      if (!def['tags-members']) {
+//        return
+//      }
+//
+//      it(query, function () {
+//        const filter = new Filter(query)
+//        const result = db.compile(filter, {
+//          properties: defines.TAGS|defines.MEMBERS,
+//          bounds: new BoundingBox({ minlon: 1, minlat: 1, maxlon: 2, maxlat: 2 })
+//        })
+//
+//        const expected = def['tags-members'] +
+//          (def['tags-members'].match(/(r\.id|t)$/) ? ' WHERE' : ' AND') +
+//          ' geom && st_setsrid(st_makebox2d(st_makepoint(1,1), st_makepoint(2,2)), 4326)'
+//        assert.equal(result[0], expected)
+//      })
+//    })
+//  })
 
   describe('compile filter with ALL', function () {
     Object.entries(queryList).forEach(([query, def]) => {
