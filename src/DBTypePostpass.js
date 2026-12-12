@@ -15,6 +15,33 @@ const tables = {
 }
 
 const allFields = ['osm_id', 'osm_type', 'tags', 'nodes', 'members', 'geom', 'bboxes']
+const fieldConfig = {
+  osm_id: {
+    type: 'bigint'
+  },
+  osm_type: {
+    type: 'text'
+  },
+  tags: {
+    type: 'jsonb'
+  },
+  nodes: {
+    type: 'bigint[]'
+  },
+  members: {
+    type: 'jsonb'
+  },
+  geom: {
+    type: 'geometry'
+  },
+  bboxes: {
+    type: 'geometry[]'
+  },
+  rid: {
+    type: 'int'
+  }
+}
+
 
 class DBTypePostpass {
   constructor (url, geowiki, options) {
@@ -469,7 +496,7 @@ function convertToOSMJSON (data) {
 
 function compileSelect (def, options = {}) {
   const select = (options.fields || allFields)
-    .map(f => f in def.select ? def.select[f] : 'NULL AS "' + f + '"')
+    .map(f => f in def.select ? def.select[f] : 'NULL::' + fieldConfig[f].type + ' AS "' + f + '"')
     .join(', ')
 
   let result = 'SELECT ' + (def.distinct ? 'DISTINCT ' : '') + select + ' FROM ' + def.table
