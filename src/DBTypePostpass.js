@@ -97,40 +97,42 @@ class DBTypePostpass {
       case 'FilterQuery':
         return this.compileFilterQuery(stmt, options)
       case 'FilterOr':
-        parts = stmt.parts.map(part => this.compileStmt(part, options))
+        parts = stmt.parts.map((part, i) => {
+          const r = this.compileStmt(part, options)
+          r.index = i
+          return r
+        })
+        const tables = {}
 
-        result = [parts.shift()]
-        result[0].where = [result[0].where]
-        parts.forEach((part, i) => {
-          if (!result.some(r => {
-            if (r.table === part.table) {
-              r.where.push(part.where)
-              return true
-            }
-            return false
-          })) {
-            // recompile with different tableAlias
-            const o = {...options, tableAlias: options.tableAlias + i}
-            part = this.compileStmt(stmt.parts[i], o)
-
-            part.where = [part.where]
-            result.push(part)
-          }
-
-          if (part.needFilter) {
-            needFilter = true
+        parts.forEach(part => {
+          if (part.table in tables) {
+            tables[part.table].push(part)
+          } else {
+            tables[part.table] = [part]
           }
         })
 
-        result.forEach(r => {
-          const operands = r.where.map(w => '(' + w.join(' AND ') + ')')
+        const tableCount = Object.keys(tables).length
+        result = Object.entries(tables).map(([table, parts], i) => {
+          const o = {...options, tableAlias: options.tableAlias + (tableCount > 1 ? i : '')}
+          // re-compile with numbered table alias
+          parts = parts.map(p => this.compileStmt(stmt.parts[p.index], o))
+          const part = parts[0]
+
+          const operands = parts.map(p => '(' + p.where.join(' AND ') + ')')
 
           // if any of the operands (to OR) are TRUE, we don't need the other operands
           if (operands.filter(o => o === '()').length > 0) {
-            r.where = ['TRUE']
+            part.where = ['TRUE']
           } else {
-            r.where = ['(' + operands.join(' OR ') + ')']
+            part.where = ['(' + operands.join(' OR ') + ')']
           }
+
+          part.needFilter = !!parts.filter(p => p.needFilter).length
+          part.requireMemberTables = !!parts.filter(p => p.requireMemberTables).length
+          part.distinct = !!parts.filter(p => p.distinct).length
+
+          return part
         })
 
         if (result.length > 1) {
@@ -325,27 +327,17 @@ class DBTypePostpass {
         const r = this.compileStmt(set[1].set, options)
 
         if (table !== r.table) {
-          if (stmt.type === 'nwr') {
-            table = r.table
-            select = r.select
-            requireMemberTables = r.requireMemberTables
-          } else if (set[1].set.type !== 'nwr') {
-            const setOptions = {...options}
-            if (stmt.type !== 'nwr') {
-              setOptions.tableAlias = options.tableAlias + 't' + i
-            }
+          const rtable = compileSelect(r, { fields: ['osm_id', 'osm_type'] })
+          const rId = `j${i}`
 
-            // re-compile again with different table name
-            const r = this.compileStmt(set[1].set, setOptions)
-
-            recurseTables += ` JOIN ${r.table} ON ${tableAlias}.osm_id=${options.tableAlias}.osm_id AND ${tableAlias}.osm_type=${options.tableAlias}.osm_type`
-          }
+          recurseTables += ` JOIN (${rtable}) ${rId} ON ${rId}.osm_id=${tableAlias}.osm_id AND ${rId}.osm_type=${tableAlias}.osm_type`
+          r.where = []
         }
 
         where = r.where.concat(where)
-        if (r.needFilter) {
-          needFilter = true
-        }
+        needFilter = needFilter || r.needFilter
+        requireMemberTables = requireMemberTables || r.requireMemberTables
+        distinct = distinct || r.distinct
       })
     }
 
