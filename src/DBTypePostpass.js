@@ -123,9 +123,9 @@ class DBTypePostpass {
 
           // if any of the operands (to OR) are TRUE, we don't need the other operands
           if (operands.filter(o => o === '()').length > 0) {
-            part.where = ['TRUE']
+            part.where = []
           } else {
-            part.where = ['(' + operands.join(' OR ') + ')']
+            part.where = [operands.length > 1 ? '(' + operands.join(' OR ') + ')' : operands[0]]
           }
 
           part.needFilter = !!parts.filter(p => p.needFilter).length
