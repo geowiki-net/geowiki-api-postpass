@@ -51,7 +51,7 @@ class DBTypePostpass {
   }
 
   compile (query, options) {
-    const stmt = query.getStatement()
+    const stmt = options.statementId ? query.getStatement({ statement: options.statementId }) : query.getStatement()
     const compileSelectOptions = {}
 
     const result = this.compileStmt(stmt, options)
